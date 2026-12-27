@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg-primary: #101114;
+  --color-bg-secondary: #17191e;
+  --color-bg-card: #20242b;
+  --color-accent-cyan: #62e6ff;
+  --color-accent-slate: #a5b6c8;
+  --color-text-primary: #f4f6f8;
+  --color-text-secondary: #929ba8;
+  --color-border-subtle: rgba(255, 255, 255, 0.09);
+
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-primary: #101114;
+  --bg-secondary: #17191e;
+  --bg-card: #20242b;
+  --accent-cyan: #62e6ff;
+  --accent-cyan-soft: rgba(98, 230, 255, 0.14);
+  --accent-cyan-line: rgba(98, 230, 255, 0.35);
+  --accent-slate: #a5b6c8;
+  --text-primary: #f4f6f8;
+  --text-secondary: #929ba8;
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(98, 230, 255, 0.24);
+  color: #f4f6f8;
+}
+
+/* Precision engineering grid backdrop */
+.bg-eng-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.bg-eng-grid-fine {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Subtle diagonal scanline / architectural texture */
+.bg-noise-overlay {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 0.5px, transparent 0.5px);
+  background-size: 20px 20px;
+}
+
+/* Editorial hairlines */
+.hairline-t {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.hairline-b {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.hairline-l {
+  border-left: 1px solid var(--border-subtle);
+}
+
+.hairline-r {
+  border-right: 1px solid var(--border-subtle);
+}
+
+/* Technical corner brackets */
+.corner-frame {
+  position: relative;
+}
+
+.corner-frame::before,
+.corner-frame::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  border-color: rgba(98, 230, 255, 0.45);
+  border-style: solid;
+  transition: width 0.3s var(--ease-expo), height 0.3s var(--ease-expo), border-color 0.3s var(--ease-expo);
+}
+
+.corner-frame::before {
+  top: -1px;
+  left: -1px;
+  border-width: 1px 0 0 1px;
+}
+
+.corner-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 1px 1px 0;
+}
+
+.corner-frame:hover::before,
+.corner-frame:hover::after {
+  width: 18px;
+  height: 18px;
+  border-color: rgba(98, 230, 255, 0.9);
+}
+
+/* Focus visibility for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid #62e6ff;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #101114;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #282d36;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a4250;
+}
+
+/* Custom cursor hiding only when fine pointer & active */
+@media (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button {
+    cursor: none;
+  }
+}
+
+/* Keyframes for restrained motion */
+@keyframes pulse-signal {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.animate-pulse-signal {
+  animation: pulse-signal 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
