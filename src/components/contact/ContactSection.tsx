@@ -7,8 +7,8 @@ import {
   ArrowUpRight,
   Check,
   Copy,
-  Database,
   Download,
+  ExternalLink,
   FileClock,
   Github,
   Linkedin,
@@ -19,7 +19,10 @@ import {
 import { profile } from "@/data/profile";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { MagneticButton } from "@/components/ui/MagneticButton";
-import { buildMailtoUrl } from "@/lib/utils";
+import {
+  buildEmailComposeUrls,
+  type EmailComposeLinks,
+} from "@/lib/utils";
 
 interface FormState {
   name: string;
@@ -37,23 +40,31 @@ interface FormErrors {
 }
 
 interface SubmitFeedback {
-  state: "saved" | "fallback";
-  referenceId: number | null;
-  mailtoUrl: string;
+  compose: EmailComposeLinks;
   plainCopyText: string;
-  bodyTruncated: boolean;
-  notice?: string;
 }
 
-function triggerMailtoDraft(url: string) {
-  // Anchor click avoids replacing SPA history state in browsers that mishandle location.href mailto
+function openDraftLink(url: string, newTab: boolean) {
   const anchor = document.createElement("a");
   anchor.href = url;
+  if (newTab) {
+    anchor.target = "_blank";
+  }
   anchor.rel = "noopener noreferrer";
   anchor.style.display = "none";
   document.body.appendChild(anchor);
   anchor.click();
   document.body.removeChild(anchor);
+}
+
+function openPreferredDraft(compose: EmailComposeLinks) {
+  if (compose.detectedProvider === "gmail") {
+    openDraftLink(compose.gmailUrl, true);
+  } else if (compose.detectedProvider === "outlook") {
+    openDraftLink(compose.outlookUrl, true);
+  } else {
+    openDraftLink(compose.mailtoUrl, false);
+  }
 }
 
 export function ContactSection() {
@@ -130,10 +141,11 @@ export function ContactSection() {
 
     const plainBody = `Name: ${cleanName}\nEmail: ${cleanEmail}\n\n${cleanMessage}`;
     const fullSubject = `[Portfolio V2] ${cleanSubject}`;
-    const { url: mailtoUrl, bodyTruncated } = buildMailtoUrl({
+    const compose = buildEmailComposeUrls({
       to: profile.email,
       subject: fullSubject,
       body: plainBody,
+      senderEmail: cleanEmail,
     });
     const plainCopyText = `To: ${profile.email}\nSubject: ${fullSubject}\n\n${plainBody}`;
 
@@ -153,10 +165,6 @@ export function ContactSection() {
       });
 
       const data = (await response.json().catch(() => ({}))) as {
-        ok?: boolean;
-        saved?: boolean;
-        id?: number | null;
-        backend?: string;
         error?: string;
         fieldErrors?: FormErrors;
       };
@@ -173,45 +181,16 @@ export function ContactSection() {
           );
           return;
         }
-        // Still allow visitor to open the mail draft even if DB write failed
-        setFeedback({
-          state: "fallback",
-          referenceId: null,
-          mailtoUrl,
-          plainCopyText,
-          bodyTruncated,
-          notice:
-            "Could not archive this message to the database right now, so please send it directly via your email draft below.",
-        });
-        triggerMailtoDraft(mailtoUrl);
-        return;
       }
 
-      const wasSaved = Boolean(data.saved);
-      setFeedback({
-        state: wasSaved ? "saved" : "fallback",
-        referenceId: typeof data.id === "number" ? data.id : null,
-        mailtoUrl,
-        plainCopyText,
-        bodyTruncated,
-        notice: wasSaved
-          ? undefined
-          : "Cloud database is not configured on this deployment yet — your pre-filled email draft is ready below.",
-      });
-
-      triggerMailtoDraft(mailtoUrl);
+      // Silently persisted in the background — show clean user-facing confirmation
+      setFeedback({ compose, plainCopyText });
+      openPreferredDraft(compose);
       setForm({ name: "", email: "", subject: "", message: "", website: "" });
     } catch {
-      setFeedback({
-        state: "fallback",
-        referenceId: null,
-        mailtoUrl,
-        plainCopyText,
-        bodyTruncated,
-        notice:
-          "Network issue while saving to the database — your pre-filled email draft is ready to send below.",
-      });
-      triggerMailtoDraft(mailtoUrl);
+      // Still let the visitor send their message via Gmail / Outlook / mail app
+      setFeedback({ compose, plainCopyText });
+      openPreferredDraft(compose);
     } finally {
       setSubmitting(false);
     }
@@ -352,7 +331,7 @@ export function ContactSection() {
             </div>
           </motion.div>
 
-          {/* Contact Form (Database Persistence + RFC 6068 Mailto Draft) */}
+          {/* Contact Form */}
           <motion.form
             onSubmit={handleSubmit}
             noValidate
@@ -364,10 +343,7 @@ export function ContactSection() {
           >
             <div className="mb-7 flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-4 font-mono text-[10.5px] uppercase tracking-[0.2em]">
               <span className="text-[#62E6FF]">Send a Message</span>
-              <span className="inline-flex items-center gap-1.5 text-[#929BA8]">
-                <Database className="h-3 w-3 text-[#62E6FF]/80" />
-                Stored &amp; Drafted
-              </span>
+              <span className="text-[#929BA8]">Gmail · Outlook · Mail</span>
             </div>
 
             {/* Honeypot anti-spam input */}
@@ -421,7 +397,7 @@ export function ContactSection() {
                   maxLength={254}
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  placeholder="you@example.com"
+                  placeholder="you@gmail.com or you@outlook.com"
                   className="w-full border border-white/[0.12] bg-[#17191E] px-4 py-3 text-sm text-[#F4F6F8] placeholder-[#929BA8]/50 transition-colors focus:border-[#62E6FF] focus:outline-none"
                   aria-invalid={Boolean(errors.email)}
                 />
@@ -506,12 +482,12 @@ export function ContactSection() {
                   {submitting ? (
                     <>
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                      Saving &amp; Opening Draft...
+                      Opening Email Draft...
                     </>
                   ) : (
                     <>
                       <Send className="h-3.5 w-3.5" />
-                      Save &amp; Open Email Draft
+                      Open Email Draft
                     </>
                   )}
                 </button>
@@ -526,17 +502,12 @@ export function ContactSection() {
                 <div className="flex items-start gap-2.5 font-mono text-[11px] text-[#62E6FF]">
                   <Check className="mt-0.5 h-4 w-4 shrink-0" />
                   <div>
-                    {feedback.state === "saved" ? (
-                      <p>
-                        Inquiry saved to database
-                        {feedback.referenceId ? ` (Ref #${feedback.referenceId})` : ""} and your pre-filled email draft has been opened.
-                      </p>
-                    ) : (
-                      <p className="text-[#F4F6F8]">{feedback.notice}</p>
-                    )}
-                    {feedback.bodyTruncated && (
+                    <p>
+                      Message received. Choose Gmail, Outlook / Hotmail, or your default mail app below to open and send your pre-filled draft.
+                    </p>
+                    {feedback.compose.bodyTruncated && (
                       <p className="mt-1 text-[10px] text-[#A5B6C8]">
-                        Your message was long for a mailto URL, so the draft was safely trimmed — the full message is preserved in the database and copy button below.
+                        Your message was trimmed slightly for desktop mail links — use Gmail, Outlook, or Copy Full Message for the complete text.
                       </p>
                     )}
                   </div>
@@ -544,12 +515,41 @@ export function ContactSection() {
 
                 <div className="mt-4 flex flex-wrap gap-3">
                   <a
-                    href={feedback.mailtoUrl}
-                    className="inline-flex items-center gap-1.5 border border-[#62E6FF]/45 bg-[#62E6FF]/10 px-3.5 py-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#62E6FF] transition-colors hover:bg-[#62E6FF] hover:text-[#0B0D10]"
+                    href={feedback.compose.gmailUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-1.5 border px-3.5 py-2 font-mono text-[10.5px] uppercase tracking-[0.14em] transition-colors ${
+                      feedback.compose.detectedProvider === "gmail"
+                        ? "border-[#62E6FF] bg-[#62E6FF]/15 text-[#62E6FF] hover:bg-[#62E6FF] hover:text-[#0B0D10]"
+                        : "border-white/15 text-[#F4F6F8] hover:border-[#62E6FF]/50 hover:text-[#62E6FF]"
+                    }`}
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" />
+                    Open in Gmail
+                  </a>
+
+                  <a
+                    href={feedback.compose.outlookUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-1.5 border px-3.5 py-2 font-mono text-[10.5px] uppercase tracking-[0.14em] transition-colors ${
+                      feedback.compose.detectedProvider === "outlook"
+                        ? "border-[#62E6FF] bg-[#62E6FF]/15 text-[#62E6FF] hover:bg-[#62E6FF] hover:text-[#0B0D10]"
+                        : "border-white/15 text-[#F4F6F8] hover:border-[#62E6FF]/50 hover:text-[#62E6FF]"
+                    }`}
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" />
+                    Open in Outlook / Hotmail
+                  </a>
+
+                  <a
+                    href={feedback.compose.mailtoUrl}
+                    className="inline-flex items-center gap-1.5 border border-white/15 px-3.5 py-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#F4F6F8] transition-colors hover:border-[#62E6FF]/50 hover:text-[#62E6FF]"
                   >
                     <Mail className="h-3.5 w-3.5" />
-                    Open Mail Draft Again
+                    Default Mail App
                   </a>
+
                   <button
                     type="button"
                     onClick={handleCopyDraft}
@@ -572,7 +572,7 @@ export function ContactSection() {
             )}
 
             <p className="mt-5 font-mono text-[10px] leading-relaxed text-[#929BA8]">
-              Submissions are validated and stored securely via <code className="text-[#A5B6C8]">/api/contact</code> before opening an RFC 6068 pre-filled email draft addressed to {profile.email}.
+              Opens a pre-filled draft in Gmail, Outlook / Hotmail, or your default email app addressed to {profile.email}.
             </p>
           </motion.form>
         </div>

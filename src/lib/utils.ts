@@ -71,3 +71,62 @@ export function formatMailtoUrl(params: {
 }): string {
   return buildMailtoUrl(params).url;
 }
+
+export type EmailProvider = "gmail" | "outlook" | "default";
+
+export interface EmailComposeLinks {
+  detectedProvider: EmailProvider;
+  gmailUrl: string;
+  outlookUrl: string;
+  mailtoUrl: string;
+  bodyTruncated: boolean;
+}
+
+export function detectEmailProvider(senderEmail: string): EmailProvider {
+  const domain = senderEmail.trim().toLowerCase().split("@")[1] ?? "";
+  if (domain === "gmail.com" || domain === "googlemail.com") {
+    return "gmail";
+  }
+  if (
+    domain.startsWith("hotmail.") ||
+    domain.startsWith("outlook.") ||
+    domain.startsWith("live.") ||
+    domain === "msn.com"
+  ) {
+    return "outlook";
+  }
+  return "default";
+}
+
+export function buildEmailComposeUrls(params: {
+  to: string;
+  subject: string;
+  body: string;
+  senderEmail: string;
+}): EmailComposeLinks {
+  const cleanTo = params.to.replace(/[\r\n]/g, "").trim();
+  const cleanSubject = params.subject.replace(/[\r\n]+/g, " ").trim();
+  const normalizedBody = params.body.replace(/\r?\n/g, "\r\n").trim();
+
+  const { url: mailtoUrl, bodyTruncated } = buildMailtoUrl({
+    to: cleanTo,
+    subject: cleanSubject,
+    body: normalizedBody,
+  });
+
+  const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    cleanTo
+  )}&su=${encodeURIComponent(cleanSubject)}&body=${encodeURIComponent(normalizedBody)}`;
+
+  const outlookUrl = `https://outlook.live.com/mail/0/deeplink/compose?to=${encodeURIComponent(
+    cleanTo
+  )}&subject=${encodeURIComponent(cleanSubject)}&body=${encodeURIComponent(normalizedBody)}`;
+
+  return {
+    detectedProvider: detectEmailProvider(params.senderEmail),
+    gmailUrl,
+    outlookUrl,
+    mailtoUrl,
+    bodyTruncated,
+  };
+}
