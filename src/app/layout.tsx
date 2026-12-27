@@ -5,6 +5,7 @@ import { profile } from "@/data/profile";
 import { CustomCursor } from "@/components/ui/CustomCursor";
 import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
 import { IntroLoader } from "@/components/ui/IntroLoader";
+import { WhatsAppFloatingButton } from "@/components/ui/WhatsAppButton";
 import "./globals.css";
 
 const inter = Inter({
@@ -118,6 +119,7 @@ export default function RootLayout({
           <ScrollProgressBar />
           <CustomCursor />
           {children}
+          <WhatsAppFloatingButton />
         </MotionConfig>
         <script
           type="application/ld+json"

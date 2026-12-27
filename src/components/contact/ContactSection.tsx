@@ -17,8 +17,10 @@ import {
   Send,
 } from "lucide-react";
 import { profile } from "@/data/profile";
+import { getWhatsAppUrl } from "@/data/social";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppButton";
 import {
   buildEmailComposeUrls,
   type EmailComposeLinks,
@@ -293,6 +295,27 @@ export function ContactSection() {
                     </div>
                     <div className="font-mono text-xs text-[#E8E5DF]">
                       sharankrishnass
+                    </div>
+                  </div>
+                </div>
+                <ArrowUpRight className="h-4 w-4 text-[#87939B] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#B6A58A]" />
+              </a>
+
+              <a
+                href={getWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Chat with me on WhatsApp"
+                className="group flex items-center justify-between border border-[#E8E5DF]/[0.09] bg-[#111315] p-5 transition-colors hover:border-[#B6A58A]/50"
+              >
+                <div className="flex items-center gap-3.5">
+                  <WhatsAppIcon className="h-5 w-5 text-[#9AA5AD] transition-colors group-hover:text-[#B6A58A]" />
+                  <div>
+                    <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#87939B]">
+                      WhatsApp
+                    </div>
+                    <div className="font-mono text-xs text-[#E8E5DF]">
+                      Chat directly on WhatsApp
                     </div>
                   </div>
                 </div>
