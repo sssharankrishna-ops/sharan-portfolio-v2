@@ -17,8 +17,7 @@ export const profile: ProfileData = {
   github: "https://github.com/sssharankrishna-ops",
   linkedin: "https://linkedin.com/in/sharankrishnass",
   resumePath: "/resume/Sharan_Krishna_Resume.pdf",
-  // Set to true after placing Sharan_Krishna_Resume.pdf into public/resume/
-  resumeAvailable: false,
+  resumeAvailable: true,
   siteUrl: "https://sharan-portfolio-v2.vercel.app",
   seoTitle: "Sharan Krishna S S | AI/ML Developer & Software Engineer",
   seoDescription:

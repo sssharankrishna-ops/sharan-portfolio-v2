@@ -207,52 +207,134 @@ export function ProjectVisual({ theme, className = "" }: ProjectVisualProps) {
         </svg>
       )}
 
-      {theme === "byte2beat" && (
+      {theme === "lifegraph" && (
         <svg viewBox="0 0 640 360" className="relative h-full w-full" fill="none">
           <defs>
-            <radialGradient id="bbGlow" cx="50%" cy="52%" r="48%">
+            <radialGradient id="lgGlow" cx="42%" cy="46%" r="48%">
+              <stop offset="0%" stopColor="#62E6FF" stopOpacity="0.16" />
+              <stop offset="100%" stopColor="#101114" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="640" height="360" fill="url(#lgGlow)" />
+
+          {/* Directed FamilyGraph edges */}
+          <line x1="204" y1="120" x2="122" y2="218" stroke="#62E6FF" strokeOpacity="0.6" strokeWidth="1.5" />
+          <line x1="204" y1="120" x2="226" y2="232" stroke="#62E6FF" strokeOpacity="0.45" strokeWidth="1.3" />
+          <line x1="204" y1="120" x2="314" y2="196" stroke="#A5B6C8" strokeOpacity="0.5" strokeDasharray="4 4" />
+          <line x1="314" y1="196" x2="226" y2="232" stroke="#A5B6C8" strokeOpacity="0.4" />
+
+          {/* Household graph nodes */}
+          {[
+            { cx: 204, cy: 120, r: 26, label: "PRIMARY", sub: "Earner", active: true },
+            { cx: 122, cy: 218, r: 21, label: "DEP A", sub: "Support", active: false },
+            { cx: 226, cy: 232, r: 21, label: "DEP B", sub: "Education", active: false },
+            { cx: 314, cy: 196, r: 23, label: "CO-EARN", sub: "Shared", active: true },
+          ].map((n) => (
+            <g key={n.label}>
+              <circle
+                cx={n.cx}
+                cy={n.cy}
+                r={n.r}
+                fill="#17191E"
+                stroke={n.active ? "#62E6FF" : "rgba(255,255,255,0.22)"}
+                strokeWidth={n.active ? 1.6 : 1.1}
+              />
+              <text x={n.cx} y={n.cy - 1} textAnchor="middle" fill="#F4F6F8" fontSize="8" fontFamily="monospace" letterSpacing="0.8">
+                {n.label}
+              </text>
+              <text x={n.cx} y={n.cy + 10} textAnchor="middle" fill={n.active ? "#62E6FF" : "#929BA8"} fontSize="7.5" fontFamily="monospace">
+                {n.sub}
+              </text>
+            </g>
+          ))}
+
+          {/* Protection Resilience Score panel */}
+          <rect x="392" y="76" width="188" height="206" fill="#17191E" stroke="rgba(255,255,255,0.14)" />
+          <text x="412" y="102" fill="#62E6FF" fontSize="9.5" fontFamily="monospace" letterSpacing="1.6">
+            RESILIENCE ENGINE
+          </text>
+          <text x="412" y="120" fill="#929BA8" fontSize="8.5" fontFamily="monospace">
+            CoverMap · LifeSim · Gemini
+          </text>
+
+          {[
+            { label: "COVERAGE", y: 150, w: 112 },
+            { label: "DEPENDENCY", y: 184, w: 92 },
+            { label: "GOALS", y: 218, w: 126 },
+            { label: "RESERVES", y: 252, w: 78 },
+          ].map((bar) => (
+            <g key={bar.label}>
+              <text x="412" y={bar.y - 6} fill="#A5B6C8" fontSize="8" fontFamily="monospace" letterSpacing="1">
+                {bar.label}
+              </text>
+              <rect x="412" y={bar.y} width="146" height="6" fill="#101114" stroke="rgba(255,255,255,0.08)" />
+              <rect x="412" y={bar.y} width={bar.w} height="6" fill="#62E6FF" fillOpacity="0.72" />
+            </g>
+          ))}
+
+          <path d="M337 196 H392" stroke="#62E6FF" strokeOpacity="0.45" strokeDasharray="3 3" />
+          <text x="102" y="314" fill="#929BA8" fontSize="9.5" fontFamily="monospace" letterSpacing="1.5">
+            FAMILYGRAPH DEPENDENCY TOPOLOGY
+          </text>
+        </svg>
+      )}
+
+      {theme === "curveguard" && (
+        <svg viewBox="0 0 640 360" className="relative h-full w-full" fill="none">
+          <defs>
+            <radialGradient id="cgGlow" cx="50%" cy="48%" r="48%">
               <stop offset="0%" stopColor="#62E6FF" stopOpacity="0.14" />
               <stop offset="100%" stopColor="#101114" stopOpacity="0" />
             </radialGradient>
           </defs>
-          <rect width="640" height="360" fill="url(#bbGlow)" />
+          <rect width="640" height="360" fill="url(#cgGlow)" />
 
-          {/* Clean ECG-inspired waveform rail */}
-          <path
-            d="M48 182 H152 L172 182 L188 142 L206 232 L226 106 L246 214 L264 182 H356 L372 158 L392 182 H592"
-            stroke="#62E6FF"
-            strokeWidth="2"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M48 182 H592"
-            stroke="rgba(255,255,255,0.08)"
-            strokeDasharray="4 6"
-          />
+          {/* Blind-curve road geometry */}
+          <path d="M74 282 Q122 104 378 96" stroke="#A5B6C8" strokeOpacity="0.32" strokeWidth="54" fill="none" />
+          <path d="M74 282 Q122 104 378 96" stroke="#17191E" strokeWidth="48" fill="none" />
+          <path d="M74 282 Q122 104 378 96" stroke="#A5B6C8" strokeOpacity="0.35" strokeDasharray="6 6" strokeWidth="1.2" fill="none" />
 
-          {/* Three compact model-workflow cards along bottom */}
+          {/* Occluded blind region polygon */}
+          <polygon points="154,182 268,144 294,232 184,254" fill="#62E6FF" fillOpacity="0.06" stroke="#62E6FF" strokeOpacity="0.3" strokeDasharray="4 4" />
+          <text x="196" y="210" fill="#A5B6C8" fontSize="8.5" fontFamily="monospace" letterSpacing="1">
+            BLIND ZONE
+          </text>
+
+          {/* Shared conflict zone & predicted Kalman paths */}
+          <circle cx="242" cy="116" r="24" fill="#62E6FF" fillOpacity="0.14" stroke="#62E6FF" strokeWidth="1.5" />
+          <text x="242" y="79" textAnchor="middle" fill="#62E6FF" fontSize="9" fontFamily="monospace" letterSpacing="1.3">
+            CONFLICT ZONE
+          </text>
+
+          {/* Vehicle A trajectory */}
+          <circle cx="116" cy="214" r="7" fill="#62E6FF" />
+          <path d="M116 214 Q158 140 232 118" stroke="#62E6FF" strokeWidth="2" strokeDasharray="5 3" />
+
+          {/* Vehicle B trajectory */}
+          <circle cx="338" cy="100" r="6" fill="#F4F6F8" />
+          <path d="M338 100 L262 112" stroke="#F4F6F8" strokeWidth="1.6" strokeDasharray="4 3" />
+
+          {/* Telemetry modules right panel */}
           {[
-            { x: 64, label: "PATIENT DATA", value: "Tabular Input" },
-            { x: 244, label: "TUNING SCRIPT", value: "HP Search" },
-            { x: 424, label: "STREAMLIT APP", value: "Risk Output" },
-          ].map((b, i) => (
-            <g key={b.label}>
-              <rect
-                x={b.x}
-                y="258"
-                width="152"
-                height="50"
-                fill="#17191E"
-                stroke={i === 1 ? "#62E6FF" : "rgba(255,255,255,0.16)"}
-              />
-              <text x={b.x + 14} y="279" fill="#929BA8" fontSize="9" fontFamily="monospace" letterSpacing="1.2">
-                {b.label}
+            { y: 92, title: "ROAD STUDIO", sub: "Homography / BEV" },
+            { y: 152, title: "KALMAN FORECAST", sub: "5–10s Horizon" },
+            { y: 212, title: "WHAT-IF SIM", sub: "Braking & Risk" },
+          ].map((m, idx) => (
+            <g key={m.title}>
+              <rect x="424" y={m.y} width="160" height="44" fill="#17191E" stroke={idx === 1 ? "#62E6FF" : "rgba(255,255,255,0.16)"} />
+              <text x="440" y={m.y + 19} fill="#F4F6F8" fontSize="10.5" fontFamily="monospace" letterSpacing="1.2">
+                {m.title}
               </text>
-              <text x={b.x + 14} y="296" fill={i === 1 ? "#62E6FF" : "#F4F6F8"} fontSize="11" fontFamily="monospace">
-                {b.value}
+              <text x="440" y={m.y + 34} fill={idx === 1 ? "#62E6FF" : "#929BA8"} fontSize="9" fontFamily="monospace">
+                {m.sub}
               </text>
             </g>
           ))}
+
+          <path d="M378 114 H424" stroke="#62E6FF" strokeOpacity="0.4" strokeDasharray="3 3" />
+          <text x="74" y="318" fill="#929BA8" fontSize="9.5" fontFamily="monospace" letterSpacing="1.4">
+            PREDICTIVE TRAJECTORY &amp; OCCLUSION MAP
+          </text>
         </svg>
       )}
     </div>

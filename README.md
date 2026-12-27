@@ -31,7 +31,7 @@ Immersive Personal Engineering Portfolio for **Sharan Krishna S S** — built wi
 2. **Hero** — Oversized editorial headline + interactive 3D computational network (`ComputationalNetwork`) with WebGL/low-power SVG fallback
 3. **About** — Positioning statement, core motto, academic specification card, 4 engineering pillars
 4. **Experience** — Verified internship timeline (YsecIT Softwares India Private Limited, May–July 2026)
-5. **Projects** — Asymmetric showcase for FOCUSGUARD, KAAVAL, MEMORA, and BYTE2BEAT with Quick-View modal and dedicated `/projects/[slug]` case-study routes
+5. **Projects** — Asymmetric showcase for FOCUSGUARD, KAAVAL, MEMORA, LIFEGRAPH AI, and CURVEGUARD AI with Quick-View modal and dedicated `/projects/[slug]` case-study routes
 6. **Achievements** — 2× State Hackathon Winner monument, ₹50,000 prize highlight, full verified award cards
 7. **Competitive Programming** — Latest user-confirmed LeetCode statistics (**600** solved, **1802** contest rating)
 8. **Skills** — Interactive category filter with direct links to project case studies (no arbitrary percentage bars)

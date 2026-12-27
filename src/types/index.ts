@@ -53,7 +53,7 @@ export interface Project {
   repositoryNote?: string;
   demoUrl?: string;
   images: string[];
-  visualTheme: "focusguard" | "kaaval" | "memora" | "byte2beat";
+  visualTheme: "focusguard" | "kaaval" | "memora" | "lifegraph" | "curveguard";
   highlights: ProjectVisualMetric[];
 }
 

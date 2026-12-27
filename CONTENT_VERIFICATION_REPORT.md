@@ -7,11 +7,13 @@
 - **Profile & Identity:** Sharan Krishna S S, Chennai, Tamil Nadu, India, `sssharankrishna@gmail.com`, `https://github.com/sssharankrishna-ops`, `https://linkedin.com/in/sharankrishnass`
 - **Education:** B.E. Computer Science and Engineering, Chennai Institute of Technology (Anna University), 2025–2029, Second Year, CGPA `8.71`
 - **Experience:** YsecIT Softwares India Private Limited — Intern, May 2026 – July 2026, Bangalore (exact verified bullets)
-- **Featured Projects (4):**
-  - `FOCUSGUARD` — implemented CV + FastAPI/WebSocket + SQLite + React prototype
-  - `KAAVAL` — law-enforcement concept clearly separated from implemented FAISS CCTV search pipeline
-  - `MEMORA` — interactive associative memory lab connected to BDH & BDH-CQ
-  - `BYTE2BEAT` — Streamlit CVD risk predictor + hyperparameter-search script
+- **Featured Projects (5):**
+  - `FOCUSGUARD` — implemented CV + FastAPI/WebSocket + SQLite + React prototype (`https://github.com/sssharankrishna-ops/FocusGuard`)
+  - `KAAVAL` — AI Forensic Intelligence (State Winner, Track 2) (`https://github.com/sssharankrishna-ops/Kaaval-Hackathon`)
+  - `MEMORA` — interactive associative memory lab connected to BDH & BDH-CQ (`https://github.com/sssharankrishna-ops/Memory-wires-`)
+  - `LIFEGRAPH AI` — full-stack React 19, Express, Firebase Firestore & server-side Gemini API household financial dependency platform (`https://github.com/sssharankrishna-ops/LIFEGRAPH-AI`, private repo)
+  - `CURVEGUARD AI` — CurveGuard AI 2.1 offline video-based predictive blind-curve collision research prototype (`https://github.com/sssharankrishna-ops/Curve-Guard---AI`)
+- **Resume PDF:** `public/resume/Sharan_Krishna_Resume.pdf` (and `reference/Sharan_Krishna_Resume.pdf`) added (`29,294 bytes`) with `resumeAvailable: true` in `src/data/profile.ts` for direct download in Hero and Contact.
 - **Achievements:** 2× State Hackathon Winner; Next G.D. Naidu Challenge 2026 (4th Place, ₹50,000 prize); KAAVAL Hackathon 2026 (Track 2, State hackathon achievement); CITCOS Hackathon (3rd Prize); KAAVAL Hackathon (7th Place — Track 1)
 - **Competitive Programming (LeetCode):** Updated to latest user-confirmed values — **600 Problems Solved**, **1802 Contest Rating**. Older resume figures (**742** and **1,723**) are completely excluded from the codebase.
 - **Technical Skills:** Exact resume categories (Languages, ML/AI, Frameworks, Data & Tools, Concepts) with zero percentage bars
