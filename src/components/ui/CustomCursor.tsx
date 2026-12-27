@@ -76,8 +76,8 @@ export function CustomCursor() {
         <div
           className={`h-8 w-8 rounded-full border transition-colors duration-200 ${
             hovering
-              ? "border-[#62E6FF] bg-[#62E6FF]/10"
-              : "border-white/30 bg-transparent"
+              ? "border-[#B6A58A] bg-[#B6A58A]/10"
+              : "border-[#E8E5DF]/30 bg-transparent"
           }`}
         />
       </motion.div>
@@ -96,7 +96,7 @@ export function CustomCursor() {
         }}
         transition={{ duration: 0.12 }}
       >
-        <div className="h-1.5 w-1.5 rounded-full bg-[#62E6FF]" />
+        <div className="h-1.5 w-1.5 rounded-full bg-[#B6A58A]" />
       </motion.div>
     </>
   );

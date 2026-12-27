@@ -26,7 +26,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#101114",
+  themeColor: "#111315",
   width: "device-width",
   initialScale: 1,
 };
@@ -106,11 +106,11 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-[#101114] text-[#F4F6F8] antialiased">
+      <body className="min-h-screen bg-[var(--obsidian)] text-[var(--ivory)] antialiased">
         <MotionConfig reducedMotion="user">
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:bg-[#62E6FF] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-[#0B0D10]"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:bg-[var(--champagne)] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-[var(--obsidian)]"
           >
             Skip to main content
           </a>

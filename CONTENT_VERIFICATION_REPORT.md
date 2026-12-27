@@ -19,7 +19,7 @@
 - **Technical Skills:** Exact resume categories (Languages, ML/AI, Frameworks, Data & Tools, Concepts) with zero percentage bars
 - **Certifications (6):** All six 2025 credentials with exact issuer names; no invented credential IDs or verification links
 - **Community Memberships:** Google Developer Group Chennai, EDC CITIL, NCC CIT (accurately listed as memberships, no invented leadership titles)
-- **Languages:** English (Professional), Tamil (Native), Hindi (Limited), Mandarin (Limited)
+- **Languages:** English (Professional), Tamil (Native), Hindi (Professional), Mandarin (Professional) *(user-updated)*
 
 ## Items Pending User Supply / Verification
 

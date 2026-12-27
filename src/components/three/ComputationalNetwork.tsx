@@ -162,50 +162,50 @@ function NetworkScene({ pointerRef }: NetworkSceneProps) {
 
   return (
     <>
-      <ambientLight intensity={0.4} />
-      <pointLight position={[4, 3, 5]} intensity={1.8} color="#62E6FF" distance={14} />
-      <pointLight position={[-4, -2, -3]} intensity={0.9} color="#A5B6C8" distance={12} />
+      <ambientLight intensity={0.45} color="#E8E5DF" />
+      <pointLight position={[4, 3, 5]} intensity={1.6} color="#B6A58A" distance={15} />
+      <pointLight position={[-4, -2, -3]} intensity={0.95} color="#87939B" distance={12} />
 
       <group ref={rootRef} position={[0, 0.05, 0]}>
-        {/* Central layered intelligence lattice */}
+        {/* Central layered architectural intelligence lattice */}
         <group ref={coreRef}>
           <mesh>
             <icosahedronGeometry args={[0.92, 1]} />
             <meshBasicMaterial
-              color="#62E6FF"
+              color="#B6A58A"
               wireframe
               transparent
-              opacity={0.38}
+              opacity={0.34}
             />
           </mesh>
           <mesh rotation={[Math.PI / 4, Math.PI / 4, 0]}>
             <octahedronGeometry args={[0.56, 0]} />
             <meshStandardMaterial
-              color="#1A222C"
-              emissive="#62E6FF"
-              emissiveIntensity={0.42}
-              metalness={0.8}
-              roughness={0.22}
+              color="#25282A"
+              emissive="#B6A58A"
+              emissiveIntensity={0.28}
+              metalness={0.82}
+              roughness={0.28}
               transparent
-              opacity={0.88}
+              opacity={0.92}
             />
           </mesh>
           <mesh>
-            <icosahedronGeometry args={[0.26, 0]} />
-            <meshBasicMaterial color="#62E6FF" transparent opacity={0.95} />
+            <icosahedronGeometry args={[0.24, 0]} />
+            <meshBasicMaterial color="#E8E5DF" transparent opacity={0.92} />
           </mesh>
         </group>
 
         {/* Connected computational graph */}
         <lineSegments geometry={edgeGeom}>
-          <lineBasicMaterial color="#A5B6C8" transparent opacity={0.18} />
+          <lineBasicMaterial color="#87939B" transparent opacity={0.22} />
         </lineSegments>
         <points geometry={nodeGeom}>
           <pointsMaterial
-            color="#62E6FF"
-            size={0.055}
+            color="#B6A58A"
+            size={0.052}
             transparent
-            opacity={0.9}
+            opacity={0.88}
             sizeAttenuation
             depthWrite={false}
           />
@@ -214,30 +214,30 @@ function NetworkScene({ pointerRef }: NetworkSceneProps) {
         {/* Inclined orbital rings */}
         <group ref={ringARef} rotation={[1.18, 0.25, 0]}>
           <mesh>
-            <torusGeometry args={[2.75, 0.008, 12, 128]} />
-            <meshBasicMaterial color="#62E6FF" transparent opacity={0.34} />
+            <torusGeometry args={[2.75, 0.007, 12, 128]} />
+            <meshBasicMaterial color="#B6A58A" transparent opacity={0.32} />
           </mesh>
           <mesh position={[2.75, 0, 0]}>
-            <octahedronGeometry args={[0.065, 0]} />
-            <meshBasicMaterial color="#62E6FF" />
+            <octahedronGeometry args={[0.06, 0]} />
+            <meshBasicMaterial color="#B6A58A" />
           </mesh>
         </group>
 
         <group ref={ringBRef} rotation={[0.58, -0.9, 0.3]}>
           <mesh>
             <torusGeometry args={[3.15, 0.006, 12, 128]} />
-            <meshBasicMaterial color="#A5B6C8" transparent opacity={0.22} />
+            <meshBasicMaterial color="#87939B" transparent opacity={0.24} />
           </mesh>
           <mesh position={[-3.15, 0, 0]}>
-            <boxGeometry args={[0.075, 0.075, 0.075]} />
-            <meshBasicMaterial color="#F4F6F8" />
+            <boxGeometry args={[0.07, 0.07, 0.07]} />
+            <meshBasicMaterial color="#E8E5DF" />
           </mesh>
         </group>
 
         <group ref={ringCRef} rotation={[-0.82, 0.45, 0.6]}>
           <mesh>
             <torusGeometry args={[1.65, 0.006, 12, 96]} />
-            <meshBasicMaterial color="#62E6FF" transparent opacity={0.22} />
+            <meshBasicMaterial color="#E8E5DF" transparent opacity={0.18} />
           </mesh>
         </group>
 
@@ -247,9 +247,9 @@ function NetworkScene({ pointerRef }: NetworkSceneProps) {
             <mesh key={i} position={sat.pos}>
               <octahedronGeometry args={[sat.scale, 0]} />
               <meshBasicMaterial
-                color={sat.cyan ? "#62E6FF" : "#A5B6C8"}
+                color={sat.cyan ? "#B6A58A" : "#87939B"}
                 transparent
-                opacity={sat.cyan ? 0.9 : 0.6}
+                opacity={sat.cyan ? 0.88 : 0.62}
               />
             </mesh>
           ))}
@@ -258,10 +258,10 @@ function NetworkScene({ pointerRef }: NetworkSceneProps) {
         {/* Ambient depth dust */}
         <points geometry={dustGeom}>
           <pointsMaterial
-            color="#A5B6C8"
-            size={0.025}
+            color="#87939B"
+            size={0.023}
             transparent
-            opacity={0.42}
+            opacity={0.36}
             sizeAttenuation
             depthWrite={false}
           />

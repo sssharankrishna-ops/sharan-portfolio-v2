@@ -51,6 +51,6 @@ export const communityMemberships: CommunityMembership[] = [
 export const languages: LanguageProficiency[] = [
   { language: "English", level: "Professional", levelScore: 3 },
   { language: "Tamil", level: "Native", levelScore: 4 },
-  { language: "Hindi", level: "Limited", levelScore: 1 },
-  { language: "Mandarin", level: "Limited", levelScore: 1 },
+  { language: "Hindi", level: "Professional", levelScore: 3 },
+  { language: "Mandarin", level: "Professional", levelScore: 3 },
 ];

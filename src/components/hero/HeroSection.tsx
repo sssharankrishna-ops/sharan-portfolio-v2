@@ -55,21 +55,21 @@ export function HeroSection() {
     <section
       id="home"
       onMouseMove={handleMouseMove}
-      className="relative flex min-h-screen flex-col justify-between overflow-x-clip bg-[#101114] pb-10 pt-28 sm:pt-32 lg:pt-36"
+      className="relative flex min-h-screen flex-col justify-between overflow-x-clip bg-[#111315] pb-10 pt-28 sm:pt-32 lg:pt-36"
     >
       {/* Subtle architectural grid backdrop */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-eng-grid opacity-60 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,#000_40%,transparent_100%)]"
       />
-      {/* Restrained directional cyan ambient wash behind 3D canvas */}
+      {/* Restrained matte architectural depth behind 3D canvas (no neon glow) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[-8%] top-[12%] h-[520px] w-[520px] rounded-full bg-[#62E6FF]/[0.055] blur-[120px]"
+        className="pointer-events-none absolute right-0 top-0 h-full w-1/2 bg-gradient-to-l from-[#181B1D]/55 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-0 right-0 h-px bg-white/[0.08]"
+        className="pointer-events-none absolute bottom-0 left-0 right-0 h-px bg-[#E8E5DF]/[0.08]"
       />
 
       <div className="relative z-10 mx-auto grid w-full max-w-[1440px] flex-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-6 lg:px-12">
@@ -82,20 +82,20 @@ export function HeroSection() {
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="mb-6 flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em]"
           >
-            <span className="inline-flex items-center gap-2 text-[#62E6FF]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#62E6FF] animate-pulse-signal" />
+            <span className="inline-flex items-center gap-2 text-[#B6A58A]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#B6A58A] animate-pulse-signal" />
               {profile.name}
             </span>
-            <span className="h-px w-6 bg-white/20" aria-hidden="true" />
-            <span className="text-[#929BA8]">{profile.shortLocation}</span>
+            <span className="h-px w-6 bg-[#E8E5DF]/20" aria-hidden="true" />
+            <span className="text-[#87939B]">{profile.shortLocation}</span>
           </motion.div>
 
           {/* Oversized display headline */}
-          <h1 className="font-display text-[clamp(2.55rem,6.2vw,5.4rem)] font-medium leading-[1.01] tracking-[-0.04em] text-[#F4F6F8]">
+          <h1 className="font-display text-[clamp(2.55rem,6.2vw,5.4rem)] font-medium leading-[1.01] tracking-[-0.04em] text-[#E8E5DF]">
             {profile.headline.map((line, i) => (
               <span key={line} className="block overflow-hidden">
                 <motion.span
-                  className={`block ${i === 1 ? "text-[#A5B6C8]" : "text-[#F4F6F8]"}`}
+                  className={`block ${i === 1 ? "text-[#9AA5AD]" : "text-[#E8E5DF]"}`}
                   initial={{ y: "105%", opacity: 0 }}
                   animate={{ y: "0%", opacity: 1 }}
                   transition={{
@@ -115,13 +115,13 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-white/[0.08] py-3.5 font-mono text-[10.5px] uppercase tracking-[0.2em] text-[#A5B6C8]"
+            className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-[#E8E5DF]/[0.08] py-3.5 font-mono text-[10.5px] uppercase tracking-[0.2em] text-[#9AA5AD]"
           >
             {profile.roles.map((role, idx) => (
               <span key={role} className="flex items-center gap-4">
                 <span>{role}</span>
                 {idx < profile.roles.length - 1 && (
-                  <span className="h-1 w-1 rounded-full bg-[#62E6FF]/70" aria-hidden="true" />
+                  <span className="h-1 w-1 rounded-full bg-[#B6A58A]/70" aria-hidden="true" />
                 )}
               </span>
             ))}
@@ -132,7 +132,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-7 max-w-xl text-base leading-[1.7] text-[#929BA8] sm:text-[17px]"
+            className="mt-7 max-w-xl text-base leading-[1.7] text-[#87939B] sm:text-[17px]"
           >
             {profile.heroSubheading}
           </motion.p>
@@ -147,7 +147,7 @@ export function HeroSection() {
             <MagneticButton>
               <a
                 href="#projects"
-                className="group inline-flex items-center gap-2.5 bg-[#62E6FF] px-6 py-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#0B0D10] transition-all hover:bg-[#82EEFF]"
+                className="group inline-flex items-center gap-2.5 bg-[#E8E5DF] px-6 py-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#111315] transition-colors hover:bg-[#B6A58A]"
               >
                 Explore My Work
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -159,18 +159,18 @@ export function HeroSection() {
                 <a
                   href={profile.resumePath}
                   download="Sharan_Krishna_Resume.pdf"
-                  className="inline-flex items-center gap-2.5 border border-white/15 bg-[#17191E]/70 px-6 py-3.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#F4F6F8] transition-colors hover:border-[#62E6FF]/60 hover:text-[#62E6FF]"
+                  className="inline-flex items-center gap-2.5 border border-[#B6A58A]/45 bg-[#181B1D] px-6 py-3.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#E8E5DF] transition-colors hover:border-[#B6A58A] hover:bg-[#25282A] hover:text-[#B6A58A]"
                 >
-                  <Download className="h-3.5 w-3.5" />
+                  <Download className="h-3.5 w-3.5 text-[#B6A58A]" />
                   Download Resume
                 </a>
               ) : (
                 <a
                   href="#contact"
-                  className="inline-flex items-center gap-2.5 border border-white/15 bg-[#17191E]/70 px-6 py-3.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#F4F6F8] transition-colors hover:border-[#62E6FF]/60 hover:text-[#62E6FF]"
+                  className="inline-flex items-center gap-2.5 border border-[#E8E5DF]/15 bg-[#181B1D] px-6 py-3.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#E8E5DF] transition-colors hover:border-[#B6A58A]/60 hover:text-[#B6A58A]"
                   title="Place Sharan_Krishna_Resume.pdf in public/resume/ and toggle resumeAvailable in src/data/profile.ts"
                 >
-                  <FileClock className="h-3.5 w-3.5 text-[#62E6FF]" />
+                  <FileClock className="h-3.5 w-3.5 text-[#B6A58A]" />
                   Request Resume
                 </a>
               )}
@@ -197,13 +197,13 @@ export function HeroSection() {
             {/* Minimal technical corner coordinates */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute left-4 top-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#929BA8]/70"
+              className="pointer-events-none absolute left-4 top-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#87939B]/70"
             >
               NET.CORE // 054 NODES
             </div>
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-3 right-4 font-mono text-[10px] uppercase tracking-[0.18em] text-[#62E6FF]/80"
+              className="pointer-events-none absolute bottom-3 right-4 font-mono text-[10px] uppercase tracking-[0.18em] text-[#B6A58A]/80"
             >
               13.0827° N, 80.2707° E
             </div>
@@ -213,23 +213,23 @@ export function HeroSection() {
 
       {/* Bottom telemetry & scroll indicator strip */}
       <div className="relative z-10 mx-auto mt-12 flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
-        <div className="flex flex-wrap items-center gap-6 font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#929BA8]">
+        <div className="flex flex-wrap items-center gap-6 font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#87939B]">
           <span>
-            <strong className="font-medium text-[#F4F6F8]">2×</strong> State Hackathon Winner
+            <strong className="font-medium text-[#E8E5DF]">2×</strong> State Hackathon Winner
           </span>
-          <span className="hidden h-3 w-px bg-white/15 sm:inline-block" aria-hidden="true" />
+          <span className="hidden h-3 w-px bg-[#E8E5DF]/15 sm:inline-block" aria-hidden="true" />
           <span>
-            CGPA <strong className="font-medium text-[#F4F6F8]">8.71</strong>
+            CGPA <strong className="font-medium text-[#E8E5DF]">8.71</strong>
           </span>
-          <span className="hidden h-3 w-px bg-white/15 sm:inline-block" aria-hidden="true" />
+          <span className="hidden h-3 w-px bg-[#E8E5DF]/15 sm:inline-block" aria-hidden="true" />
           <span>
-            LeetCode <strong className="font-medium text-[#62E6FF]">1802</strong>
+            LeetCode <strong className="font-medium text-[#B6A58A]">1802</strong>
           </span>
         </div>
 
         <a
           href="#about"
-          className="group inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.2em] text-[#929BA8] transition-colors hover:text-[#62E6FF]"
+          className="group inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.2em] text-[#87939B] transition-colors hover:text-[#B6A58A]"
         >
           Scroll to explore
           <ArrowDown className="h-3.5 w-3.5 transition-transform group-hover:translate-y-0.5" />

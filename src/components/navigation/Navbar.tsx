@@ -48,21 +48,21 @@ export function Navbar() {
             className={cn(
               "flex items-center justify-between rounded-full border px-4 py-2.5 transition-all duration-300 sm:px-6",
               scrolled
-                ? "border-white/12 bg-[#14161B]/88 shadow-[0_12px_40px_rgba(0,0,0,0.45)] backdrop-blur-md"
+                ? "border-[#E8E5DF]/14 bg-[#171A1C]/95 backdrop-blur-sm"
                 : "border-transparent bg-transparent"
             )}
           >
             {/* Brand */}
             <a
               href="#home"
-              className="group flex items-center gap-2.5 font-display text-lg font-semibold tracking-[-0.04em] text-[#F4F6F8]"
+              className="group flex items-center gap-2.5 font-display text-lg font-semibold tracking-[-0.04em] text-[#E8E5DF]"
               aria-label="Sharan Krishna S S — Home"
             >
-              <span className="transition-colors group-hover:text-[#62E6FF]">
+              <span className="transition-colors group-hover:text-[#B6A58A]">
                 {profile.monogram.replace(".", "")}
               </span>
-              <span className="text-[#62E6FF]">.</span>
-              <span className="hidden font-mono text-[10px] font-normal uppercase tracking-[0.2em] text-[#929BA8] xl:inline">
+              <span className="text-[#B6A58A]">.</span>
+              <span className="hidden font-mono text-[10px] font-normal uppercase tracking-[0.2em] text-[#87939B] xl:inline">
                 Eng / AI
               </span>
             </a>
@@ -78,8 +78,8 @@ export function Navbar() {
                       className={cn(
                         "relative rounded-full px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors",
                         isActive
-                          ? "text-[#F4F6F8]"
-                          : "text-[#929BA8] hover:text-[#F4F6F8]"
+                          ? "text-[#E8E5DF]"
+                          : "text-[#87939B] hover:text-[#E8E5DF]"
                       )}
                       aria-current={isActive ? "page" : undefined}
                     >
@@ -87,7 +87,7 @@ export function Navbar() {
                         <motion.span
                           layoutId="activeNavPill"
                           transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                          className="absolute inset-0 -z-10 rounded-full border border-[#62E6FF]/35 bg-[#62E6FF]/10"
+                          className="absolute inset-0 -z-10 rounded-full border border-[#B6A58A]/35 bg-[#B6A58A]/10"
                         />
                       )}
                       {item.label}
@@ -101,16 +101,16 @@ export function Navbar() {
             <div className="flex items-center gap-3">
               <a
                 href="#contact"
-                className="hidden items-center gap-2 rounded-full border border-white/12 bg-white/[0.03] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#F4F6F8] transition-colors hover:border-[#62E6FF]/50 hover:text-[#62E6FF] sm:inline-flex"
+                className="hidden items-center gap-2 rounded-full border border-[#E8E5DF]/12 bg-[#E8E5DF]/[0.03] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#E8E5DF] transition-colors hover:border-[#B6A58A]/50 hover:text-[#B6A58A] sm:inline-flex"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-[#62E6FF] animate-pulse-signal" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#B6A58A] animate-pulse-signal" />
                 Connect
               </a>
 
               <button
                 type="button"
                 onClick={() => setMobileOpen((prev) => !prev)}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-[#17191E]/80 text-[#F4F6F8] transition-colors hover:border-[#62E6FF]/50 lg:hidden"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E8E5DF]/12 bg-[#181B1D]/80 text-[#E8E5DF] transition-colors hover:border-[#B6A58A]/50 lg:hidden"
                 aria-expanded={mobileOpen}
                 aria-controls="mobile-menu"
                 aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -134,9 +134,9 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-40 flex flex-col justify-between bg-[#101114]/98 px-6 pb-10 pt-28 backdrop-blur-xl lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col justify-between bg-[#111315]/98 px-6 pb-10 pt-28 backdrop-blur-xl lg:hidden"
           >
-            <ul className="flex flex-col divide-y divide-white/[0.07]">
+            <ul className="flex flex-col divide-y divide-[#E8E5DF]/[0.07]">
               {navItems.map((item, idx) => {
                 const isActive = activeId === item.id;
                 return (
@@ -151,11 +151,11 @@ export function Navbar() {
                       onClick={() => setMobileOpen(false)}
                       className={cn(
                         "flex items-center justify-between py-4 font-display text-2xl font-medium tracking-[-0.02em] transition-colors",
-                        isActive ? "text-[#62E6FF]" : "text-[#F4F6F8] hover:text-[#62E6FF]"
+                        isActive ? "text-[#B6A58A]" : "text-[#E8E5DF] hover:text-[#B6A58A]"
                       )}
                     >
                       <span>{item.label}</span>
-                      <span className="font-mono text-[11px] tracking-[0.2em] text-[#929BA8]">
+                      <span className="font-mono text-[11px] tracking-[0.2em] text-[#87939B]">
                         0{idx + 1}
                       </span>
                     </a>
@@ -164,11 +164,11 @@ export function Navbar() {
               })}
             </ul>
 
-            <div className="flex items-center justify-between border-t border-white/10 pt-5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#929BA8]">
+            <div className="flex items-center justify-between border-t border-[#E8E5DF]/10 pt-5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#87939B]">
               <span>{profile.shortLocation}</span>
               <a
                 href={`mailto:${profile.email}`}
-                className="text-[#62E6FF]"
+                className="text-[#B6A58A]"
               >
                 Email
               </a>

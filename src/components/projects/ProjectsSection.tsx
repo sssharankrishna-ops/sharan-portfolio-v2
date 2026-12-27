@@ -28,11 +28,11 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="relative overflow-x-clip bg-[#17191E] py-24 sm:py-28 lg:py-36"
+      className="relative overflow-x-clip bg-[#181B1D] py-24 sm:py-28 lg:py-36"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-white/[0.09]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[#E8E5DF]/[0.09]"
       />
 
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
@@ -54,7 +54,7 @@ export function ProjectsSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                className="group border border-white/[0.09] bg-[#101114] transition-colors hover:border-white/[0.2]"
+                className="group border border-[#E8E5DF]/[0.09] bg-[#111315] transition-colors hover:border-[#E8E5DF]/[0.2]"
               >
                 <div className="grid lg:grid-cols-12">
                   {/* Visual schematic panel */}
@@ -76,13 +76,13 @@ export function ProjectsSection() {
                     </button>
 
                     {/* Compact highlight rail */}
-                    <div className="mt-4 grid grid-cols-3 gap-2 border-t border-white/[0.08] pt-4">
+                    <div className="mt-4 grid grid-cols-3 gap-2 border-t border-[#E8E5DF]/[0.08] pt-4">
                       {project.highlights.map((h) => (
                         <div key={h.label}>
-                          <div className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#929BA8]">
+                          <div className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#87939B]">
                             {h.label}
                           </div>
-                          <div className="mt-1 font-mono text-xs font-medium text-[#F4F6F8]">
+                          <div className="mt-1 font-mono text-xs font-medium text-[#E8E5DF]">
                             {h.value}
                           </div>
                         </div>
@@ -92,30 +92,30 @@ export function ProjectsSection() {
 
                   {/* Editorial detail panel */}
                   <div
-                    className={`flex flex-col justify-between border-t border-white/[0.08] p-6 sm:p-8 lg:col-span-6 lg:border-t-0 lg:p-10 ${
+                    className={`flex flex-col justify-between border-t border-[#E8E5DF]/[0.08] p-6 sm:p-8 lg:col-span-6 lg:border-t-0 lg:p-10 ${
                       isEven
-                        ? "lg:order-1 lg:border-r lg:border-white/[0.08]"
-                        : "lg:order-2 lg:border-l lg:border-white/[0.08]"
+                        ? "lg:order-1 lg:border-r lg:border-[#E8E5DF]/[0.08]"
+                        : "lg:order-2 lg:border-l lg:border-[#E8E5DF]/[0.08]"
                     }`}
                   >
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-3">
-                        <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#62E6FF]">
+                        <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#B6A58A]">
                           {project.index} / {project.category}
                         </span>
-                        <span className="border border-white/15 bg-white/[0.03] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#A5B6C8]">
+                        <span className="border border-[#E8E5DF]/15 bg-[#E8E5DF]/[0.03] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#9AA5AD]">
                           {project.status}
                         </span>
                       </div>
 
-                      <h3 className="mt-5 font-display text-3xl font-medium tracking-[-0.03em] text-[#F4F6F8] sm:text-4xl">
+                      <h3 className="mt-5 font-display text-3xl font-medium tracking-[-0.03em] text-[#E8E5DF] sm:text-4xl">
                         {project.title}
                       </h3>
-                      <p className="mt-1.5 font-mono text-xs uppercase tracking-[0.14em] text-[#A5B6C8]">
+                      <p className="mt-1.5 font-mono text-xs uppercase tracking-[0.14em] text-[#9AA5AD]">
                         {project.subtitle}
                       </p>
 
-                      <p className="mt-5 text-base leading-[1.7] text-[#929BA8]">
+                      <p className="mt-5 text-base leading-[1.7] text-[#87939B]">
                         {project.summary}
                       </p>
 
@@ -124,7 +124,7 @@ export function ProjectsSection() {
                         {project.technologies.map((tech) => (
                           <span
                             key={tech}
-                            className="border border-white/[0.1] bg-[#17191E] px-3 py-1 font-mono text-[11px] text-[#A5B6C8]"
+                            className="border border-[#E8E5DF]/[0.1] bg-[#181B1D] px-3 py-1 font-mono text-[11px] text-[#9AA5AD]"
                           >
                             {tech}
                           </span>
@@ -133,10 +133,10 @@ export function ProjectsSection() {
                     </div>
 
                     {/* Action footer */}
-                    <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-white/[0.08] pt-6">
+                    <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-[#E8E5DF]/[0.08] pt-6">
                       <Link
                         href={`/projects/${project.slug}`}
-                        className="inline-flex items-center gap-2 bg-[#62E6FF] px-5 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#0B0D10] transition-colors hover:bg-[#82EEFF]"
+                        className="inline-flex items-center gap-2 bg-[#B6A58A] px-5 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#111315] transition-colors hover:bg-[#CAB99F]"
                       >
                         Case Study
                         <ArrowRight className="h-3.5 w-3.5" />
@@ -145,7 +145,7 @@ export function ProjectsSection() {
                       <button
                         type="button"
                         onClick={() => setSelected(project)}
-                        className="inline-flex items-center gap-2 border border-white/15 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#F4F6F8] transition-colors hover:border-[#62E6FF]/50 hover:text-[#62E6FF]"
+                        className="inline-flex items-center gap-2 border border-[#E8E5DF]/15 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#E8E5DF] transition-colors hover:border-[#B6A58A]/50 hover:text-[#B6A58A]"
                       >
                         Quick View
                         <ArrowUpRight className="h-3.5 w-3.5" />
@@ -156,7 +156,7 @@ export function ProjectsSection() {
                           href={project.repositoryUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#A5B6C8] transition-colors hover:text-[#62E6FF]"
+                          className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#9AA5AD] transition-colors hover:text-[#B6A58A]"
                         >
                           <Github className="h-3.5 w-3.5" />
                           Code
@@ -167,7 +167,7 @@ export function ProjectsSection() {
                           href={project.demoUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#A5B6C8] transition-colors hover:text-[#62E6FF]"
+                          className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#9AA5AD] transition-colors hover:text-[#B6A58A]"
                         >
                           <ExternalLink className="h-3.5 w-3.5" />
                           Live Demo
@@ -201,28 +201,28 @@ export function ProjectsSection() {
               exit={{ opacity: 0, y: 12, scale: 0.98 }}
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[88vh] w-full max-w-3xl overflow-y-auto border border-white/15 bg-[#14161B] p-6 sm:p-9"
+              className="relative max-h-[88vh] w-full max-w-3xl overflow-y-auto border border-[#E8E5DF]/15 bg-[#181B1D] p-6 sm:p-9"
             >
               <button
                 type="button"
                 onClick={() => setSelected(null)}
                 aria-label="Close project details"
-                className="absolute right-5 top-5 inline-flex h-9 w-9 items-center justify-center border border-white/15 text-[#F4F6F8] transition-colors hover:border-[#62E6FF] hover:text-[#62E6FF]"
+                className="absolute right-5 top-5 inline-flex h-9 w-9 items-center justify-center border border-[#E8E5DF]/15 text-[#E8E5DF] transition-colors hover:border-[#B6A58A] hover:text-[#B6A58A]"
               >
                 <X className="h-4 w-4" />
               </button>
 
               <div className="pr-12">
-                <div className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-[#62E6FF]">
+                <div className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-[#B6A58A]">
                   {selected.index} / {selected.category} · {selected.status}
                 </div>
                 <h3
                   id="project-modal-title"
-                  className="mt-2 font-display text-3xl font-medium tracking-[-0.03em] text-[#F4F6F8]"
+                  className="mt-2 font-display text-3xl font-medium tracking-[-0.03em] text-[#E8E5DF]"
                 >
                   {selected.title}
                 </h3>
-                <p className="mt-1 font-mono text-xs text-[#A5B6C8]">{selected.subtitle}</p>
+                <p className="mt-1 font-mono text-xs text-[#9AA5AD]">{selected.subtitle}</p>
               </div>
 
               <div className="mt-6">
@@ -231,31 +231,31 @@ export function ProjectsSection() {
 
               <div className="mt-6 grid gap-6 sm:grid-cols-2">
                 <div>
-                  <h4 className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-[#62E6FF]">
+                  <h4 className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-[#B6A58A]">
                     Problem
                   </h4>
-                  <p className="mt-2 text-sm leading-relaxed text-[#A5B6C8]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#9AA5AD]">
                     {selected.problemStatement}
                   </p>
                 </div>
                 <div>
-                  <h4 className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-[#62E6FF]">
+                  <h4 className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-[#B6A58A]">
                     Solution
                   </h4>
-                  <p className="mt-2 text-sm leading-relaxed text-[#A5B6C8]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#9AA5AD]">
                     {selected.solution}
                   </p>
                 </div>
               </div>
 
-              <div className="mt-6 border-t border-white/[0.08] pt-5">
-                <h4 className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-[#F4F6F8]">
+              <div className="mt-6 border-t border-[#E8E5DF]/[0.08] pt-5">
+                <h4 className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-[#E8E5DF]">
                   Verified Implemented Scope
                 </h4>
                 <ul className="mt-3 space-y-2">
                   {selected.implementedScope.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-sm text-[#929BA8]">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#62E6FF]" />
+                    <li key={item} className="flex items-start gap-2.5 text-sm text-[#87939B]">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#B6A58A]" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -263,11 +263,11 @@ export function ProjectsSection() {
               </div>
 
               {selected.conceptualScope && selected.conceptualScope.length > 0 && (
-                <div className="mt-5 border border-white/[0.08] bg-[#101114] p-4">
-                  <h4 className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#A5B6C8]">
+                <div className="mt-5 border border-[#E8E5DF]/[0.08] bg-[#111315] p-4">
+                  <h4 className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#9AA5AD]">
                     Conceptual / Design Scope Note
                   </h4>
-                  <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-[#929BA8]">
+                  <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-[#87939B]">
                     {selected.conceptualScope.map((note) => (
                       <li key={note}>• {note}</li>
                     ))}
@@ -275,8 +275,8 @@ export function ProjectsSection() {
                 </div>
               )}
 
-              <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-5">
-                <span className="font-mono text-[10.5px] text-[#929BA8]">
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#E8E5DF]/[0.08] pt-5">
+                <span className="font-mono text-[10.5px] text-[#87939B]">
                   {selected.repositoryUrl
                     ? "Verified repository linked"
                     : "Repository link available upon request"}
@@ -284,7 +284,7 @@ export function ProjectsSection() {
                 <Link
                   href={`/projects/${selected.slug}`}
                   onClick={() => setSelected(null)}
-                  className="inline-flex items-center gap-2 bg-[#62E6FF] px-5 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#0B0D10] transition-colors hover:bg-[#82EEFF]"
+                  className="inline-flex items-center gap-2 bg-[#B6A58A] px-5 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#111315] transition-colors hover:bg-[#CAB99F]"
                 >
                   Open Full Page
                   <ArrowRight className="h-3.5 w-3.5" />
