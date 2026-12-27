@@ -51,11 +51,11 @@ export const projects: Project[] = [
     slug: "kaaval",
     index: "02",
     title: "KAAVAL",
-    subtitle: "AI Forensic Intelligence",
+    subtitle: "AI Forensic Intelligence (State Winner, Track 2)",
     category: "AI / Computer Vision / Forensic Intelligence",
     status: "Concept & Pipeline",
     statusNote:
-      "Combines a law-enforcement forensic concept with an implemented FAISS-powered identity search pipeline.",
+      "State Winner (Track 2, KAAVAL Hackathon 2026) — combines a law-enforcement forensic concept with an implemented FAISS-powered identity search pipeline.",
     summary:
       "Designed a law-enforcement concept combining facial image reconstruction for degraded images, StyleGAN-based age progression and deep facial embeddings for identity matching.",
     problemStatement:

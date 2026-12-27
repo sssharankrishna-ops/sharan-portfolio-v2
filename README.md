@@ -71,6 +71,16 @@ npm run lint
 npm run build
 ```
 
+## Contact Form & Database (`POST /api/contact`)
+
+The **Connect / Send a Message** form validates inputs on both client and server, persists submissions to a **LibSQL / SQLite database** (`@libsql/client`), checks a hidden honeypot field, applies per-IP rate limiting, and then opens an **RFC 6068** percent-encoded `mailto:` draft (`%20` spaces and `%0D%0A` CRLF line endings instead of `+` signs from `URLSearchParams`) with fallback **Open Mail Draft Again** and **Copy Full Message** controls.
+
+- **Local development / local server:** Automatically stores rows in `./data/contact.db` (excluded from Git via `.gitignore`).
+- **Vercel serverless production:** Add a free [Turso](https://turso.tech/) database and set these environment variables in Vercel (see `.env.example`):
+  - `TURSO_DATABASE_URL`
+  - `TURSO_AUTH_TOKEN`
+- **Reading stored inquiries (`GET /api/contact`):** Disabled (`403 Forbidden`) by default. Set `CONTACT_ADMIN_TOKEN` and pass `Authorization: Bearer <token>` to inspect saved rows safely.
+
 ## Completing Pending Assets & Links
 
 1. Place `Sharan_Krishna_Resume.pdf` in `public/resume/Sharan_Krishna_Resume.pdf` (and optionally `reference/`), then set `resumeAvailable: true` in `src/data/profile.ts`.

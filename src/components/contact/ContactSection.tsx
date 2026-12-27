@@ -3,26 +3,30 @@
 import { useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
 import {
+  AlertTriangle,
   ArrowUpRight,
   Check,
   Copy,
+  Database,
   Download,
   FileClock,
   Github,
   Linkedin,
+  Loader2,
   Mail,
   Send,
 } from "lucide-react";
 import { profile } from "@/data/profile";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { MagneticButton } from "@/components/ui/MagneticButton";
-import { formatMailtoUrl } from "@/lib/utils";
+import { buildMailtoUrl } from "@/lib/utils";
 
 interface FormState {
   name: string;
   email: string;
   subject: string;
   message: string;
+  website: string; // honeypot
 }
 
 interface FormErrors {
@@ -32,22 +36,57 @@ interface FormErrors {
   message?: string;
 }
 
+interface SubmitFeedback {
+  state: "saved" | "fallback";
+  referenceId: number | null;
+  mailtoUrl: string;
+  plainCopyText: string;
+  bodyTruncated: boolean;
+  notice?: string;
+}
+
+function triggerMailtoDraft(url: string) {
+  // Anchor click avoids replacing SPA history state in browsers that mishandle location.href mailto
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.rel = "noopener noreferrer";
+  anchor.style.display = "none";
+  document.body.appendChild(anchor);
+  anchor.click();
+  document.body.removeChild(anchor);
+}
+
 export function ContactSection() {
   const [form, setForm] = useState<FormState>({
     name: "",
     email: "",
     subject: "",
     message: "",
+    website: "",
   });
   const [errors, setErrors] = useState<FormErrors>({});
-  const [status, setStatus] = useState<"idle" | "sent">("idle");
-  const [copied, setCopied] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [feedback, setFeedback] = useState<SubmitFeedback | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedDraft, setCopiedDraft] = useState(false);
 
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(profile.email);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      // Clipboard blocked
+    }
+  };
+
+  const handleCopyDraft = async () => {
+    if (!feedback) return;
+    try {
+      await navigator.clipboard.writeText(feedback.plainCopyText);
+      setCopiedDraft(true);
+      window.setTimeout(() => setCopiedDraft(false), 2200);
     } catch {
       // Clipboard blocked
     }
@@ -55,33 +94,127 @@ export function ContactSection() {
 
   const validate = (): FormErrors => {
     const next: FormErrors = {};
-    if (form.name.trim().length < 2) next.name = "Please enter your name.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+    const name = form.name.trim();
+    const email = form.email.trim();
+    const subject = form.subject.trim();
+    const message = form.message.trim();
+
+    if (name.length < 2 || name.length > 120) {
+      next.name = "Please enter your name (2–120 characters).";
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 254) {
       next.email = "Please enter a valid email address.";
     }
-    if (form.subject.trim().length < 3) {
-      next.subject = "Please add a short subject.";
+    if (subject.length < 3 || subject.length > 180) {
+      next.subject = "Please add a short subject (3–180 characters).";
     }
-    if (form.message.trim().length < 10) {
-      next.message = "Message should be at least 10 characters.";
+    if (message.length < 10 || message.length > 4000) {
+      next.message = "Message should be between 10 and 4,000 characters.";
     }
     return next;
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setSubmitError(null);
+    setFeedback(null);
+
     const validation = validate();
     setErrors(validation);
     if (Object.keys(validation).length > 0) return;
 
-    const mailto = formatMailtoUrl({
-      to: profile.email,
-      subject: `[Portfolio V2] ${form.subject.trim()}`,
-      body: `Name: ${form.name.trim()}\nEmail: ${form.email.trim()}\n\n${form.message.trim()}`,
-    });
+    const cleanName = form.name.replace(/[\r\n\t]+/g, " ").trim();
+    const cleanEmail = form.email.replace(/[\r\n\t]+/g, " ").trim();
+    const cleanSubject = form.subject.replace(/[\r\n\t]+/g, " ").trim();
+    const cleanMessage = form.message.replace(/\r\n/g, "\n").trim();
 
-    setStatus("sent");
-    window.location.href = mailto;
+    const plainBody = `Name: ${cleanName}\nEmail: ${cleanEmail}\n\n${cleanMessage}`;
+    const fullSubject = `[Portfolio V2] ${cleanSubject}`;
+    const { url: mailtoUrl, bodyTruncated } = buildMailtoUrl({
+      to: profile.email,
+      subject: fullSubject,
+      body: plainBody,
+    });
+    const plainCopyText = `To: ${profile.email}\nSubject: ${fullSubject}\n\n${plainBody}`;
+
+    setSubmitting(true);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: cleanName,
+          email: cleanEmail,
+          subject: cleanSubject,
+          message: cleanMessage,
+          website: form.website,
+        }),
+      });
+
+      const data = (await response.json().catch(() => ({}))) as {
+        ok?: boolean;
+        saved?: boolean;
+        id?: number | null;
+        backend?: string;
+        error?: string;
+        fieldErrors?: FormErrors;
+      };
+
+      if (!response.ok) {
+        if (data.fieldErrors) {
+          setErrors(data.fieldErrors);
+          setSubmitError("Please review the highlighted fields.");
+          return;
+        }
+        if (response.status === 429) {
+          setSubmitError(
+            data.error ?? "Too many submissions recently. Please wait a moment."
+          );
+          return;
+        }
+        // Still allow visitor to open the mail draft even if DB write failed
+        setFeedback({
+          state: "fallback",
+          referenceId: null,
+          mailtoUrl,
+          plainCopyText,
+          bodyTruncated,
+          notice:
+            "Could not archive this message to the database right now, so please send it directly via your email draft below.",
+        });
+        triggerMailtoDraft(mailtoUrl);
+        return;
+      }
+
+      const wasSaved = Boolean(data.saved);
+      setFeedback({
+        state: wasSaved ? "saved" : "fallback",
+        referenceId: typeof data.id === "number" ? data.id : null,
+        mailtoUrl,
+        plainCopyText,
+        bodyTruncated,
+        notice: wasSaved
+          ? undefined
+          : "Cloud database is not configured on this deployment yet — your pre-filled email draft is ready below.",
+      });
+
+      triggerMailtoDraft(mailtoUrl);
+      setForm({ name: "", email: "", subject: "", message: "", website: "" });
+    } catch {
+      setFeedback({
+        state: "fallback",
+        referenceId: null,
+        mailtoUrl,
+        plainCopyText,
+        bodyTruncated,
+        notice:
+          "Network issue while saving to the database — your pre-filled email draft is ready to send below.",
+      });
+      triggerMailtoDraft(mailtoUrl);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -129,7 +262,7 @@ export function ContactSection() {
                     className="inline-flex items-center gap-1.5 text-[#A5B6C8] transition-colors hover:text-[#62E6FF]"
                     aria-label="Copy email address"
                   >
-                    {copied ? (
+                    {copiedEmail ? (
                       <>
                         <Check className="h-3 w-3 text-[#62E6FF]" />
                         Copied
@@ -219,7 +352,7 @@ export function ContactSection() {
             </div>
           </motion.div>
 
-          {/* Contact Form (mailto fallback — zero API keys exposed) */}
+          {/* Contact Form (Database Persistence + RFC 6068 Mailto Draft) */}
           <motion.form
             onSubmit={handleSubmit}
             noValidate
@@ -229,9 +362,25 @@ export function ContactSection() {
             transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="corner-frame border border-white/[0.1] bg-[#101114] p-7 sm:p-10 lg:col-span-7"
           >
-            <div className="mb-7 flex items-center justify-between border-b border-white/[0.08] pb-4 font-mono text-[10.5px] uppercase tracking-[0.2em]">
+            <div className="mb-7 flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-4 font-mono text-[10.5px] uppercase tracking-[0.2em]">
               <span className="text-[#62E6FF]">Send a Message</span>
-              <span className="text-[#929BA8]">Mailto Dispatch</span>
+              <span className="inline-flex items-center gap-1.5 text-[#929BA8]">
+                <Database className="h-3 w-3 text-[#62E6FF]/80" />
+                Stored &amp; Drafted
+              </span>
+            </div>
+
+            {/* Honeypot anti-spam input */}
+            <div className="hidden" aria-hidden="true">
+              <label htmlFor="contact-website">Website</label>
+              <input
+                id="contact-website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={form.website}
+                onChange={(e) => setForm({ ...form, website: e.target.value })}
+              />
             </div>
 
             <div className="grid gap-5 sm:grid-cols-2">
@@ -245,6 +394,7 @@ export function ContactSection() {
                 <input
                   id="contact-name"
                   type="text"
+                  maxLength={120}
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="Your name"
@@ -268,6 +418,7 @@ export function ContactSection() {
                 <input
                   id="contact-email"
                   type="email"
+                  maxLength={254}
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="you@example.com"
@@ -292,6 +443,7 @@ export function ContactSection() {
               <input
                 id="contact-subject"
                 type="text"
+                maxLength={180}
                 value={form.subject}
                 onChange={(e) => setForm({ ...form, subject: e.target.value })}
                 placeholder="Internship, collaboration, or project inquiry"
@@ -306,15 +458,21 @@ export function ContactSection() {
             </div>
 
             <div className="mt-5">
-              <label
-                htmlFor="contact-message"
-                className="mb-2 block font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#A5B6C8]"
-              >
-                Message
-              </label>
+              <div className="mb-2 flex items-center justify-between">
+                <label
+                  htmlFor="contact-message"
+                  className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#A5B6C8]"
+                >
+                  Message
+                </label>
+                <span className="font-mono text-[10px] text-[#929BA8]">
+                  {form.message.length}/4000
+                </span>
+              </div>
               <textarea
                 id="contact-message"
                 rows={5}
+                maxLength={4000}
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
                 placeholder="Share a quick overview of what you'd like to build or discuss..."
@@ -328,30 +486,93 @@ export function ContactSection() {
               )}
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
+            {submitError && (
+              <div
+                role="alert"
+                className="mt-5 flex items-start gap-2.5 border border-rose-500/35 bg-rose-500/10 p-3.5 font-mono text-[11px] text-rose-300"
+              >
+                <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                <span>{submitError}</span>
+              </div>
+            )}
+
+            <div className="mt-7 flex flex-wrap items-center gap-4">
               <MagneticButton>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2.5 bg-[#62E6FF] px-6 py-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#0B0D10] transition-colors hover:bg-[#82EEFF]"
+                  disabled={submitting}
+                  className="inline-flex items-center gap-2.5 bg-[#62E6FF] px-6 py-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#0B0D10] transition-colors hover:bg-[#82EEFF] disabled:cursor-not-allowed disabled:opacity-65"
                 >
-                  <Send className="h-3.5 w-3.5" />
-                  Open Email Draft
+                  {submitting ? (
+                    <>
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      Saving &amp; Opening Draft...
+                    </>
+                  ) : (
+                    <>
+                      <Send className="h-3.5 w-3.5" />
+                      Save &amp; Open Email Draft
+                    </>
+                  )}
                 </button>
               </MagneticButton>
-
-              {status === "sent" && (
-                <p
-                  role="status"
-                  className="inline-flex items-center gap-2 font-mono text-[11px] text-[#62E6FF]"
-                >
-                  <Check className="h-3.5 w-3.5" />
-                  Email client opened with your message.
-                </p>
-              )}
             </div>
 
+            {feedback && (
+              <div
+                role="status"
+                className="mt-6 border border-[#62E6FF]/35 bg-[#17191E] p-4"
+              >
+                <div className="flex items-start gap-2.5 font-mono text-[11px] text-[#62E6FF]">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0" />
+                  <div>
+                    {feedback.state === "saved" ? (
+                      <p>
+                        Inquiry saved to database
+                        {feedback.referenceId ? ` (Ref #${feedback.referenceId})` : ""} and your pre-filled email draft has been opened.
+                      </p>
+                    ) : (
+                      <p className="text-[#F4F6F8]">{feedback.notice}</p>
+                    )}
+                    {feedback.bodyTruncated && (
+                      <p className="mt-1 text-[10px] text-[#A5B6C8]">
+                        Your message was long for a mailto URL, so the draft was safely trimmed — the full message is preserved in the database and copy button below.
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                <div className="mt-4 flex flex-wrap gap-3">
+                  <a
+                    href={feedback.mailtoUrl}
+                    className="inline-flex items-center gap-1.5 border border-[#62E6FF]/45 bg-[#62E6FF]/10 px-3.5 py-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#62E6FF] transition-colors hover:bg-[#62E6FF] hover:text-[#0B0D10]"
+                  >
+                    <Mail className="h-3.5 w-3.5" />
+                    Open Mail Draft Again
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyDraft}
+                    className="inline-flex items-center gap-1.5 border border-white/15 px-3.5 py-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#F4F6F8] transition-colors hover:border-[#62E6FF]/50 hover:text-[#62E6FF]"
+                  >
+                    {copiedDraft ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-[#62E6FF]" />
+                        Message Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        Copy Full Message
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+            )}
+
             <p className="mt-5 font-mono text-[10px] leading-relaxed text-[#929BA8]">
-              No backend or third-party tracking required — submitting validates your note and opens a pre-filled draft addressed to {profile.email}.
+              Submissions are validated and stored securely via <code className="text-[#A5B6C8]">/api/contact</code> before opening an RFC 6068 pre-filled email draft addressed to {profile.email}.
             </p>
           </motion.form>
         </div>

@@ -4,6 +4,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   outputFileTracingRoot: path.join(__dirname),
+  serverExternalPackages: ["@libsql/client"],
   images: {
     formats: ["image/avif", "image/webp"],
     unoptimized: false,
