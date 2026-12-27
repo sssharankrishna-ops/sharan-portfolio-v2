@@ -279,7 +279,7 @@ export function ProjectsSection() {
                 <span className="font-mono text-[10.5px] text-[#929BA8]">
                   {selected.repositoryUrl
                     ? "Verified repository linked"
-                    : "Repository link editable in src/data/projects.ts"}
+                    : "Repository link available upon request"}
                 </span>
                 <Link
                   href={`/projects/${selected.slug}`}

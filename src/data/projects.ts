@@ -36,8 +36,7 @@ export const projects: Project[] = [
       "React dashboard",
     ],
     repositoryUrl: undefined,
-    repositoryNote:
-      "Verify and insert the exact GitHub repository URL in src/data/projects.ts before publishing.",
+    repositoryNote: "Source repository link available upon request.",
     demoUrl: undefined,
     images: [],
     visualTheme: "focusguard",
@@ -81,8 +80,7 @@ export const projects: Project[] = [
       "Degraded facial image reconstruction and StyleGAN age-progression stages presented as designed forensic concept components",
     ],
     repositoryUrl: undefined,
-    repositoryNote:
-      "Verify and insert the exact GitHub repository URL in src/data/projects.ts before publishing.",
+    repositoryNote: "Source repository link available upon request.",
     demoUrl: undefined,
     images: [],
     visualTheme: "kaaval",
@@ -123,8 +121,7 @@ export const projects: Project[] = [
       "Educational connection to BDH and BDH-CQ",
     ],
     repositoryUrl: undefined,
-    repositoryNote:
-      "Team workspace detected locally at Deebiga21/MEMORA — confirm preferred repository URL before linking.",
+    repositoryNote: "Source repository link available upon request.",
     demoUrl: undefined,
     images: [],
     visualTheme: "memora",
@@ -164,8 +161,7 @@ export const projects: Project[] = [
       "Hyperparameter-search script saving best model, results, and tuning plot",
     ],
     repositoryUrl: undefined,
-    repositoryNote:
-      "Verify and insert the exact GitHub repository URL in src/data/projects.ts before publishing.",
+    repositoryNote: "Source repository link available upon request.",
     demoUrl: undefined,
     images: [],
     visualTheme: "byte2beat",

@@ -81,7 +81,7 @@ export function CodingSection() {
             </div>
 
             <div className="border-t border-white/[0.08] pt-4 font-mono text-[10px] uppercase tracking-[0.16em] text-[#929BA8]">
-              Editable in src/data/coding.ts
+              {codingProfile.lastUpdatedNote}
             </div>
           </motion.div>
 
@@ -124,8 +124,7 @@ export function CodingSection() {
                 </a>
               ) : (
                 <p className="font-mono text-[10.5px] leading-relaxed text-[#929BA8]">
-                  Profile link pending verification — configurable in{" "}
-                  <code className="text-[#A5B6C8]">src/data/coding.ts</code>.
+                  Direct profile link will be published here shortly.
                 </p>
               )}
             </div>

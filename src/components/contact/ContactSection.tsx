@@ -209,13 +209,10 @@ export function ContactSection() {
                 <div className="border border-white/[0.09] bg-[#101114] p-4 font-mono text-[10.5px] leading-relaxed text-[#929BA8]">
                   <span className="inline-flex items-center gap-2 text-[#62E6FF]">
                     <FileClock className="h-3.5 w-3.5" />
-                    Resume PDF Pending
+                    Resume Available on Request
                   </span>
                   <p className="mt-1.5">
-                    Add <code className="text-[#F4F6F8]">Sharan_Krishna_Resume.pdf</code> to{" "}
-                    <code className="text-[#F4F6F8]">public/resume/</code> and set{" "}
-                    <code className="text-[#F4F6F8]">resumeAvailable: true</code> in{" "}
-                    <code className="text-[#F4F6F8]">src/data/profile.ts</code>.
+                    Send a quick note using the form or email directly to request the latest PDF copy of my resume.
                   </p>
                 </div>
               )}

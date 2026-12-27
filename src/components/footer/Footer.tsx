@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowUp, Github, Linkedin, Mail } from "lucide-react";
 import { navItems, profile } from "@/data/profile";
 
@@ -16,12 +17,12 @@ export function Footer() {
         <div className="grid gap-10 pb-12 md:grid-cols-12 md:items-start">
           {/* Brand */}
           <div className="md:col-span-5">
-            <a
-              href="#home"
+            <Link
+              href="/#home"
               className="font-display text-3xl font-semibold tracking-[-0.04em] text-[#F4F6F8]"
             >
               SK<span className="text-[#62E6FF]">.</span>
-            </a>
+            </Link>
             <p className="mt-3 font-display text-lg text-[#F4F6F8]">
               {profile.shortName}
             </p>
@@ -38,12 +39,12 @@ export function Footer() {
             <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5">
               {navItems.map((item) => (
                 <li key={item.id}>
-                  <a
-                    href={item.href}
+                  <Link
+                    href={`/${item.href}`}
                     className="font-mono text-xs text-[#A5B6C8] transition-colors hover:text-[#62E6FF]"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
